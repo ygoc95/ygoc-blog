@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE } from '../../consts';
 import {
   formatDate,
   getPublishedPosts,
@@ -60,11 +59,6 @@ const minutes = readingTime(post.body);
     <div class="post-body">
       <Content />
     </div>
-
-    <p class="post-footnote">
-      Found a typo or have a thought?
-      <a href={SITE.github} rel="me">Find me on GitHub</a>.
-    </p>
 
     <nav class="post-nav" aria-label="More posts">
       {

@@ -1,0 +1,158 @@
+---
+const initialFrame = [
+  '                  ',
+  '      /\\_/\\       ',
+  '     ( o.o )   _  ',
+  '     /  ^  \\  /   ',
+  '    (  | |  )/    ',
+  '     \\_| |__/     ',
+].join('\n');
+---
+
+<section class="cli-cat" aria-label="Animated ASCII cat terminal">
+  <div class="cli-cat-bar">
+    <span class="cli-cat-prompt">
+      <span class="cli-cat-sigil" aria-hidden="true">$</span>
+      <span>./pasa.sh</span>
+      <span class="cli-cat-cursor" aria-hidden="true"></span>
+    </span>
+  </div>
+  <div class="cli-cat-body">
+    <button
+      id="cli-cat-stage"
+      class="cli-cat-stage"
+      type="button"
+      aria-label="Pet Paşa the ASCII cat"
+      title="Click to pet"
+    >
+      <pre id="cli-cat-art" class="cli-cat-art" aria-hidden="true">{initialFrame}</pre>
+    </button>
+  </div>
+</section>
+
+<script>
+  const artEl = document.getElementById('cli-cat-art');
+  const stageBtn = document.getElementById('cli-cat-stage');
+
+  if (artEl && stageBtn) {
+    const frames = [
+      // 0: idle, tail up
+      [
+        '                  ',
+        '      /\\_/\\       ',
+        '     ( o.o )   _  ',
+        '     /  ^  \\  /   ',
+        '    (  | |  )/    ',
+        '     \\_| |__/     ',
+      ].join('\n'),
+      // 1: tail mid
+      [
+        '                  ',
+        '      /\\_/\\       ',
+        '     ( o.o )      ',
+        '     /  ^  \\   _  ',
+        '    (  | |  ) /   ',
+        '     \\_| |_/_/    ',
+      ].join('\n'),
+      // 2: tail low
+      [
+        '                  ',
+        '      /\\_/\\       ',
+        '     ( o.o )      ',
+        '     /  ^  \\      ',
+        '    (  | |  )__   ',
+        '     \\_| |_____)  ',
+      ].join('\n'),
+      // 3: blink, tail mid
+      [
+        '                  ',
+        '      /\\_/\\       ',
+        '     ( -.- )      ',
+        '     /  ^  \\   _  ',
+        '    (  | |  ) /   ',
+        '     \\_| |_/_/    ',
+      ].join('\n'),
+      // 4: idle, tail up
+      [
+        '                  ',
+        '      /\\_/\\       ',
+        '     ( o.o )   _  ',
+        '     /  ^  \\  /   ',
+        '    (  | |  )/    ',
+        '     \\_| |__/     ',
+      ].join('\n'),
+      // 5: ear twitch, tail mid
+      [
+        '                  ',
+        '      /\\_/v       ',
+        '     ( o.o )      ',
+        '     /  ^  \\   _  ',
+        '    (  | |  ) /   ',
+        '     \\_| |_/_/    ',
+      ].join('\n'),
+      // 6: idle, tail low
+      [
+        '                  ',
+        '      /\\_/\\       ',
+        '     ( o.o )      ',
+        '     /  ^  \\      ',
+        '    (  | |  )__   ',
+        '     \\_| |_____)  ',
+      ].join('\n'),
+      // 7: cozy happy blink
+      [
+        '            ~     ',
+        '      /\\_/\\       ',
+        '     ( ^.^ )   _  ',
+        '     /  ^  \\  /   ',
+        '    (  | |  )/    ',
+        '     \\_| |__/     ',
+      ].join('\n'),
+    ];
+
+    const petFrames = [
+      [
+        '        purr~     ',
+        '      /\\_/\\       ',
+        '     ( ^ω^ )   _  ',
+        '     /  ^  \\  /   ',
+        '    (  | |  )/    ',
+        '     \\_| |__/     ',
+      ].join('\n'),
+      [
+        '        meow~     ',
+        '      /\\_/\\       ',
+        '     ( ^.^ )      ',
+        '     /  ^  \\   _  ',
+        '    (  | |  ) /   ',
+        '     \\_| |_/_/    ',
+      ].join('\n'),
+    ];
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    );
+
+    let frameIndex = 0;
+    let petTimer: number | undefined;
+    let petCount = 0;
+
+    if (!prefersReducedMotion.matches) {
+      window.setInterval(() => {
+        if (petTimer !== undefined) return;
+        frameIndex = (frameIndex + 1) % frames.length;
+        artEl.textContent = frames[frameIndex];
+      }, 480);
+    }
+
+    stageBtn.addEventListener('click', () => {
+      if (petTimer !== undefined) window.clearTimeout(petTimer);
+      artEl.textContent = petFrames[petCount % petFrames.length];
+      petCount += 1;
+      petTimer = window.setTimeout(() => {
+        petTimer = undefined;
+        artEl.textContent = frames[frameIndex];
+      }, 1200);
+    });
+  }
+</script>

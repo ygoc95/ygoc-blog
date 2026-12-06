@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../consts';
+import SocialLinks from './SocialLinks.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -7,8 +8,6 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="page footer-inner">
     <p>© {year} {SITE.author}</p>
-    <p class="footer-links">
-      <a href={SITE.github} rel="me">GitHub</a>
-    </p>
+    <SocialLinks showLabels class="footer-links" />
   </div>
 </footer>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AsciiCatCli from '../components/AsciiCatCli.astro';
 import PostList from '../components/PostList.astro';
 import { getPublishedPosts } from '../utils/posts';
 import { withBase } from '../utils/url';
@@ -9,6 +10,8 @@ const posts = await getPublishedPosts();
 
 <BaseLayout>
   <h1 class="sr-only">Writing</h1>
+
+  <AsciiCatCli />
 
   <div class="home-post-list">
     {
